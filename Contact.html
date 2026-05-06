@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"> <!-- standard encoding stuff -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- keeps things responsive on mobile -->
+  <title>Contact | MIO ONE</title> <!-- name on the browser tab -->
+
+  <!-- links for the cool fonts and icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css"> <!-- the main design file -->
+</head>
+<body>
+
+  <div id="cursor"></div> <!-- the custom glowing mouse pointer -->
+
+  <!-- ════════ Navigation ════════ -->
+  <nav class="navbar"> <!-- the sticky header -->
+    <div class="nav-container"> <!-- wraps everything to keep it centered -->
+      <a href="index.html" class="logo-group"> <!-- logo that goes back home -->
+        <div class="logo-icon">M</div> <!-- little 'M' icon -->
+        <span class="logo-text">MIO</span> <!-- brand name -->
+      </a>
+      <div class="nav-right"> <!-- links on the right side -->
+        <ul class="nav-links">
+          <li><a href="index.html"   class="nav-link"><i class="fas fa-home"></i> HOME</a></li>
+          <li><a href="about.html"   class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a></li>
+          <li><a href="contact.html" class="nav-link active"><i class="fas fa-envelope"></i> CONTACT</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu"> <!-- the button for phone users -->
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu"> <!-- hidden menu for mobile only -->
+      <a href="index.html"   class="nav-link"><i class="fas fa-home"></i> HOME</a>
+      <a href="about.html"   class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a>
+      <a href="contact.html" class="nav-link active"><i class="fas fa-envelope"></i> CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- ════════ Contact Content ════════ -->
+  <main style="padding-top: 72px; position: relative; z-index: 2;"> <!-- space for the fixed navbar -->
+    <div class="contact-content"> <!-- container for the main section -->
+
+      <!-- Header -->
+      <div class="contact-header"> <!-- titles at the top of the page -->
+        <h1>CONTACT</h1>
+        <p>GET IN TOUCH WITH MIO ENGINEERING</p>
+      </div>
+
+      <div class="contact-grid"> <!-- split into two columns -->
+
+        <!-- ── Left Side: Info ── -->
+        <div class="contact-info"> <!-- address and phone info -->
+
+          <div class="contact-item"> <!-- location block -->
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>HEADQUARTERS</h4>
+              <p>Baguio City 2600</p>
+            </div>
+          </div>
+
+          <div class="contact-item"> <!-- phone block -->
+            <div class="ci-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>PHONE</h4>
+              <p>+62 21 555 MIO1</p>
+            </div>
+          </div>
+
+          <div class="contact-item"> <!-- email block -->
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>EMAIL</h4>
+              <p>20260208@s.ubaguio.edu</p>
+            </div>
+          </div>
+
+          <div class="contact-item"> <!-- business hours block -->
+            <div class="ci-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>HOURS</h4>
+              <p>Mon–Sat · 09:00AM - 12:00AM</p>
+            </div>
+          </div>
+
+          <!-- Social links -->
+          <div style="padding: 20px 0 0;"> <!-- little social media section -->
+            <p style="font-family:'JetBrains Mono'; font-size:11px; letter-spacing:3px; color: var(--text-muted); margin-bottom:14px;">FOLLOW US</p>
+            <div class="social-links">
+              <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Right Side: Form ── -->
+        <div class="contact-form"> <!-- the message submission box -->
+
+          <form id="contactForm" novalidate> <!-- standard form structure -->
+            <div class="form-group"> <!-- name input -->
+              <label for="nameInput">NAME</label>
+              <input type="text" id="nameInput" placeholder="Your Name" required>
+            </div>
+            <div class="form-group"> <!-- email input -->
+              <label for="emailInput">EMAIL</label>
+              <input type="email" id="emailInput" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group"> <!-- subject input -->
+              <label for="subjectInput">SUBJECT</label>
+              <input type="text" id="subjectInput" placeholder="e.g. Racing Core Inquiry">
+            </div>
+            <div class="form-group"> <!-- large text box for message -->
+              <label for="msgInput">MESSAGE</label>
+              <textarea id="msgInput" placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn"> <!-- the big send button -->
+              <i class="fas fa-paper-plane"></i> SEND MESSAGE
+            </button>
+          </form>
+
+          <!-- hidden success message box -->
+          <div class="form-success" id="formSuccess"> 
+            <i class="fas fa-check-circle"></i>
+            <h3>MESSAGE SENT!</h3>
+            <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ════════ Footer ════════ -->
+  <footer>
+    <div class="footer-inner"> <!-- footer layout container -->
+      <div class="footer-brand"> <!-- footer logo and description -->
+        <a href="index.html" class="logo-group" style="text-decoration:none; margin-bottom: 12px; display: flex;">
+          <div class="logo-icon">M</div>
+          <span class="logo-text">MIO</span>
+        </a>
+        <p>Born from passion and precision. MIO ONE is where performance meets identity — engineered for those who ride with purpose.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"> <!-- bottom navigation links -->
+        <h4>NAVIGATE</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"> <!-- bottom contact details -->
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="https://accounts.google.com"><i class="fas fa-envelope"></i> 20260208@s.ubaguio.edu</a></li>
+          <li><a href="tel:+6221555MIO1"><i class="fas fa-phone"></i> +62 21 555 MIO1</a></li>
+          <li><a href="https://www.google.com/maps"><i class="fas fa-map-marker-alt"></i> Baguio City 2600</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"> <!-- copyright and badge -->
+      <p>© 2025 MIO ONE · MEGA TRINITY SHOWROOM · ALL RIGHTS RESERVED</p>
+      <div class="footer-badge"><i class="fas fa-bolt"></i> BUILT FOR SPEED</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script> <!-- linking my general js script -->
+
+  <script>
+    /* ── Form handling logic ── */
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // stop page from reloading on submit
+
+      // grab the text from the inputs
+      const name  = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const msg   = document.getElementById('msgInput').value.trim();
+
+      // check if any fields are empty
+      if (!name || !email || !msg) {
+        alert('Please fill in all required fields.'); // yell at user to finish
+        return;
+      }
+
+      // hide the form and show the "sent" message instead
+      this.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>

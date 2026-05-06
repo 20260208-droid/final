@@ -1,59 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Yamaha Mio 1 Concepts</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIO ONE | MEGA TRINITY SHOWROOM</title>
+
+  <!-- Fonts & Icons: Grabbing the sharp Bebas Neue and JetBrains for that technical look -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Shared stylesheet: where all the main CSS variables and layout rules live -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ── Enhanced Logo Styling ── */
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img {
+      height: 45px; /* Sizing the logo image to fit the navbar */
+      width: auto;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    /* Hover Effects: Making the logo tilt and glow when the mouse is over it */
+    .logo-group:hover .logo-img {
+      transform: scale(1.1) rotate(-5deg);
+      filter: drop-shadow(0 0 15px var(--primary, #00d4ff));
+    }
+
+    .logo-group:hover .logo-text {
+      color: var(--primary, #00d4ff);
+      text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    .nav-container {
+      padding: 10px 0;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>Yamaha Mio 1 Concepts</h1>
-    <p>Select your build style</p>
-</header>
+  <!-- Custom Cursor: The div that follows the mouse (styled in script.js/style.css) -->
+  <div id="cursor"></div>
 
-<div class="container">
+  <!-- ════════ Navigation ════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
 
-   
-    <div class="card">
-        <h2>Racing Concept</h2>
-        <img src="racing.jpg" alt="Racing Mio" class="clickable-img" onclick="openModal(this)">
-        <p>Performance build for speed.</p>
-        <a href="racing.html">View Concept</a>
+      <!-- Logo section with the hover animations -->
+      <a href="index.html" class="logo-group">
+        <div class="logo-wrapper">
+          <img src="logo.png" alt="MIO ONE Logo" class="logo-img">
+        </div>
+        <span class="logo-text">MIO ONE</span>
+      </a>
+
+      <!-- Desktop nav links: hidden on mobile -->
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html"   class="nav-link active"><i class="fas fa-home"></i> HOME</a></li>
+          <li><a href="about.html"   class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a></li>
+          <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> CONTACT</a></li>
+        </ul>
+
+        <!-- Hamburger Icon: Only shows up on mobile screens -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
     </div>
 
-   
-    <div class="card">
-        <h2>Show Bike Concept</h2>
-        <img src="show.jpg" alt="Show Bike Mio" class="clickable-img" onclick="openModal(this)">
-        <p>Clean and aesthetic build.</p>
-        <a href="showbike.html">View Concept</a>
+    <!-- Mobile Drawer: Slides out when the hamburger is clicked -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html"   class="nav-link active"><i class="fas fa-home"></i> HOME</a>
+      <a href="about.html"   class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a>
+      <a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- ════════ Blueprint Modal ════════ -->
+  <!-- This starts hidden (display: none) and pops up when a card is clicked -->
+  <div id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <h2 id="modal-title">BLUEPRINT</h2>
+      <p>TECHNICAL COMPONENTS</p>
+    </div>
+    <!-- This empty div gets filled with parts via JavaScript -->
+    <div class="parts-gallery" id="parts-gallery"></div>
+    <button class="close-modal" onclick="closeGuide()">
+      <i class="fas fa-arrow-left"></i> RETURN TO SHOWROOM
+    </button>
+  </div>
+
+  <!-- ════════ Hero Section ════════ -->
+  <section class="hero">
+    <p class="hero-eyebrow">MEGA TRINITY SHOWROOM</p>
+    <h1>MIO ONE</h1>
+    <p class="hero-sub">RACE · STYLE · STREET</p>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════ Concept Cards ════════ -->
+  <div class="container">
+    <div class="grid">
+      <!-- Card 1: Racing Core (Uses --primary color variable) -->
+      <div class="concept-card" style="--card-color: var(--primary);">
+        <div class="model-preview">
+          <span class="badge">RACING</span>
+          <img src="racing.jpg" alt="Racing Core Concept" loading="lazy">
+        </div>
+        <h2 class="card-title">RACING CORE</h2>
+        <p class="card-desc">Liksi &amp; Response · 58.5mm Block · 28mm Carb</p>
+        <button class="view-btn" onclick="openGuide('racing')">
+          <i class="fas fa-drafting-compass"></i> EXPLORE BLUEPRINT
+        </button>
+      </div>
+
+      <!-- Card 2: Indo Concept (Uses --secondary color variable) -->
+      <div class="concept-card" style="--card-color: var(--secondary);">
+        <div class="model-preview">
+          <span class="badge" style="background: var(--secondary);">SHOW</span>
+          <img src="show.jpg" alt="Indo Concept" loading="lazy">
+        </div>
+        <h2 class="card-title">INDO CONCEPT</h2>
+        <p class="card-desc">Proper Babylook · 14" Velg · Carbon Seat</p>
+        <button class="view-btn" onclick="openGuide('indo')">
+          <i class="fas fa-drafting-compass"></i> EXPLORE BLUEPRINT
+        </button>
+      </div>
+
+      <!-- Card 3: Street Icon (Uses --daily color variable) -->
+      <div class="concept-card" style="--card-color: var(--daily);">
+        <div class="model-preview">
+          <span class="badge" style="background: var(--daily);">STREET</span>
+          <img src="street.webp" alt="Street Icon" loading="lazy">
+        </div>
+        <h2 class="card-title">STREET ICON</h2>
+        <p class="card-desc">Reliable · Clean · All-Weather Build</p>
+        <button class="view-btn" onclick="openGuide('street')">
+          <i class="fas fa-drafting-compass"></i> EXPLORE BLUEPRINT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ Footer ════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo-group" style="margin-bottom: 20px;">
+          <img src="logo.png" alt="MIO ONE Logo" class="logo-img" style="height: 35px;">
+          <span class="logo-text">MIO ONE</span>
+        </a>
+        <p>Born from passion and precision. MIO ONE is where performance meets identity — engineered for those who ride with purpose.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick nav links for easy access -->
+      <div class="footer-col">
+        <h4>NAVIGATE</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Real contact info and address -->
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="https://accounts.google.com"><i class="fas fa-envelope"></i> 20260208@s.ubaguio.edu</a></li>
+          <li><a href="tel:+6221555MIO1"><i class="fas fa-phone"></i> +62 21 555 MIO1</a></li>
+          <li><a href="https://www.google.com/maps"><i class="fas fa-map-marker-alt"></i> Baguio City 2600</a></li>
+        </ul>
+      </div>
     </div>
 
-  
-    <div class="card">
-        <h2>Daily Concept</h2>
-        <img src="daily.jpeg" alt="Daily Mio" class="clickable-img" onclick="openModal(this)">
-        <p>Comfortable everyday ride.</p>
-        <a href="daily.html">View Concept</a>
+    <div class="footer-bottom">
+      <p>© 2026 MIO ONE · MEGA TRINITY SHOWROOM · ALL RIGHTS RESERVED</p>
+      <div class="footer-badge">
+        <i class="fas fa-bolt"></i> BUILT FOR SPEED
+      </div>
     </div>
+  </footer>
 
-</div>
+  <script src="script.js"></script>
 
+  <script>
+    /* ── Blueprint Data: The content for each concept popup ── */
+    const buildData = {
+      indo: {
+        title: "INDO CONCEPT BLUEPRINT",
+        color: "#ff00ff",
+        parts: [
+          { name: "Bi-Led Projector", desc: "Full RGB Lighting System",    img: "bilet.jpg"  },
+          { name: "Bom x Mags",       desc: "Full CNC Neck Breaker Wheels",    img: "mags.jpg"   },
+          { name: "Somjin Carbon Seat",desc: "Indo Stitched Pattern",            img: "seat.jpg"   }
+        ]
+      },
+      racing: {
+        title: "RACING CORE BLUEPRINT",
+        color: "#00d4ff",
+        parts: [
+          { name: "58.5mm TDR Block", desc: "Ceramic Cylinder Kit",            img: "block.jpg"  },
+          { name: "Keihin PE28",       desc: "Sudco Tuned Carburator",          img: "carb.webp"  }
+        ]
+      },
+      street: {
+        title: "STREET ICON BLUEPRINT",
+        color: "#00ff88",
+        parts: [
+          { name: "Rim Set",   desc: "High Reliability Mag Wheels",            img: "rim.webp"   },
+          { name: "Ubox JRP",  desc: "Stylist Daily Carry",                    img: "ubox.jpg"   }
+        ]
+      }
+    };
 
-<div id="imgModal" class="modal" onclick="closeModal()">
-    <img id="modalImg">
-</div>
+    /* Function to open the modal and fill it with data */
+    function openGuide(concept) {
+      const data    = buildData[concept];
+      const modal   = document.getElementById('guide-modal');
+      const gallery = document.getElementById('parts-gallery');
+      const mTitle  = document.getElementById('modal-title');
 
-<script>
-function openModal(img) {
-    document.getElementById("imgModal").style.display = "block";
-    document.getElementById("modalImg").src = img.src;
-}
-function closeModal() {
-    document.getElementById("imgModal").style.display = "none";
-}
-</script>
+      mTitle.innerText    = data.title;
+      mTitle.style.color  = data.color;
+      gallery.innerHTML   = ''; // Clear previous content
 
+      // Create part items dynamically
+      data.parts.forEach(part => {
+        const item = document.createElement('div');
+        item.className = 'part-item';
+        item.innerHTML = `
+          <div class="part-img">
+            <img src="${part.img}" alt="${part.name}" loading="lazy">
+          </div>
+          <div class="part-name" style="color:${data.color}">${part.name}</div>
+          <p class="part-desc">${part.desc}</p>
+        `;
+        gallery.appendChild(item);
+      });
+
+      modal.style.display          = 'flex';
+      document.body.style.overflow = 'hidden'; // Stop background from scrolling
+    }
+
+    /* Function to close the modal */
+    function closeGuide() {
+      document.getElementById('guide-modal').style.display = 'none';
+      document.body.style.overflow = 'auto'; // Re-enable background scrolling
+    }
+
+    /* Close modal if the user clicks the dark background area */
+    document.getElementById('guide-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeGuide();
+    });
+  </script>
 </body>
 </html>

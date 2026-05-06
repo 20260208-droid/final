@@ -1,107 +1,698 @@
+/* ============================================================
+   MIO ONE — MEGA TRINITY SHOWROOM
+   style.css — Shared Stylesheet
+   ============================================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=JetBrains+Mono:wght@300;400&display=swap'); /* grabbing fonts from google */
+
+/* ── CSS Variables ── */
+:root {
+  --primary:      #00d4ff; /* main blue color */
+  --secondary:    #ff00ff; /* main pink color */
+  --daily:        #00ff88; /* green for success stuff */
+  --accent:       #ff6b35; /* orange accent */
+
+  /* Lighter background — deep navy instead of pure black */
+  --bg:           #1a1a2e; /* dark navy background */
+  --bg-card:      rgba(255,255,255,0.06); /* see-through white for cards */
+  --bg-card-hover:rgba(255,255,255,0.10); /* slightly brighter on hover */
+  --border:       rgba(255,255,255,0.12); /* subtle border line */
+  --border-hover: rgba(255,255,255,0.28); /* brighter border on hover */
+  --text:         #f0f0f0; /* almost white text */
+  --text-muted:   rgba(255,255,255,0.55); /* faded text for labels */
+  --nav-bg:       rgba(26,26,46,0.96); /* sticky nav background */
+  --input-bg:     rgba(255,255,255,0.07); /* dark input boxes */
+  --input-border: rgba(255,255,255,0.22); /* input border color */
+  --footer-bg:    rgba(255,255,255,0.04); /* footer background tint */
+
+  --transition:   all 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* smooth animation setting */
+  --radius-card:  40px; /* very rounded corners for cards */
+  --radius-btn:   50px; /* pill shaped buttons */
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0; padding: 0; /* remove default spacing */
+  box-sizing: border-box; /* fix padding issues */
+}
+
+/* ── Body ── */
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    margin: 0;
-    background: linear-gradient(to right, #ece9e6, #ffffff);
-    color: #333;
+  background: var(--bg); /* use our dark navy */
+  color: var(--text); /* use our light text */
+  font-family: 'Montserrat', sans-serif; /* default font */
+  overflow-x: hidden; /* stop side scrolling */
+  cursor: auto; /* standard mouse pointer */
 }
 
-
-header {
-    background: 
-        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), /* dark overlay */
-        url('images/motor-bg.jpg') no-repeat center center; /* motor style image */
-    background-size: cover;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+/* Subtle texture overlay */
+body::before {
+  content: ""; /* empty content for pseudo-element */
+  position: fixed; inset: 0; /* cover the whole screen */
+  background: url('https://www.transparenttextures.com/patterns/asfalt-light.png'); /* grainy texture */
+  opacity: 0.06; /* make it very faint */
+  pointer-events: none; /* let clicks pass through */
+  z-index: 0; /* keep it behind everything */
 }
 
-header h1 {
-    margin: 0;
-    font-size: 28px;
-    letter-spacing: 1px;
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; /* pin to top */
+  z-index: 1000; /* keep on top of everything */
+  background: var(--nav-bg); /* semi-transparent navy */
+  backdrop-filter: blur(20px); /* glass effect */
+  -webkit-backdrop-filter: blur(20px); /* safari glass effect */
+  border-bottom: 1px solid var(--border); /* thin line under nav */
 }
 
-header p {
-    margin-top: 5px;
-    font-size: 14px;
-    opacity: 0.8;
+.nav-container {
+  max-width: 1400px; margin: auto; /* center the content */
+  padding: 0 24px; /* side spacing */
+  height: 72px; /* nav height */
+  display: flex; align-items: center; justify-content: space-between; /* space out logo and links */
+  gap: 20px; /* gap between items */
 }
 
+/* Logo group: icon + text */
+.logo-group {
+  display: flex; align-items: center; gap: 12px; /* align icon and text */
+  text-decoration: none; /* remove link underline */
+}
+.logo-icon {
+  width: 40px; height: 40px; /* square icon */
+  border-radius: 10px; /* rounded icon */
+  background: linear-gradient(135deg, var(--primary), var(--secondary)); /* blue to pink gradient */
+  display: flex; align-items: center; justify-content: center; /* center the 'M' */
+  font-family: 'Bebas Neue'; font-size: 20px; color: #000; /* black letter inside */
+  flex-shrink: 0; /* don't let it squash */
+}
+.logo-text {
+  font-family: 'Bebas Neue'; font-size: 30px; letter-spacing: 6px; /* tall spaced out text */
+  background: linear-gradient(45deg, var(--primary), var(--secondary)); /* gradient text */
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; /* make gradient show through text */
+  background-clip: text; /* standard background clip */
+}
 
+/* Nav right group */
+.nav-right {
+  display: flex; align-items: center; gap: 32px; /* space between links */
+}
+
+.nav-links {
+  display: flex; gap: 40px; list-style: none; /* horizontal list, no dots */
+}
+
+.nav-link {
+  font-family: 'JetBrains Mono'; font-size: 12px; letter-spacing: 2px; /* coder style font */
+  color: var(--text-muted); text-decoration: none; /* faded link color */
+  position: relative; padding: 6px 0; /* space for underline */
+  transition: color 0.3s; /* smooth color change */
+  display: flex; align-items: center; gap: 6px; /* align icon with text */
+}
+.nav-link::after {
+  content: ''; /* empty element for underline */
+  position: absolute; bottom: 0; left: 0; /* pin to bottom of link */
+  width: 0; height: 2px; /* start at 0 width */
+  background: var(--primary); /* blue underline */
+  transition: width 0.4s ease; /* animate growing width */
+}
+.nav-link:hover, .nav-link.active { color: var(--text); } /* brighten on hover */
+.nav-link:hover::after, .nav-link.active::after { width: 100%; } /* expand underline on hover */
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none; /* hide on desktop */
+  background: none; border: none; /* clean button style */
+  color: var(--text); font-size: 22px; /* big icon */
+  cursor: pointer; padding: 4px; /* clickable area */
+}
+
+/* Mobile nav drawer */
+.mobile-menu {
+  display: none; /* hidden by default */
+  flex-direction: column; /* stack links vertically */
+  background: var(--nav-bg); /* same navy background */
+  border-top: 1px solid var(--border); /* line above menu */
+  padding: 12px 0; /* vertical padding */
+}
+.mobile-menu.open { display: flex; } /* show when menu is open */
+.mobile-menu .nav-link {
+  padding: 14px 24px; /* bigger tap area */
+  font-size: 13px; letter-spacing: 2px; /* slightly bigger text */
+  border-bottom: 1px solid var(--border); /* lines between links */
+}
+.mobile-menu .nav-link:last-child { border-bottom: none; } /* remove last line */
+
+/* ============================================================
+   PAGE SYSTEM
+   ============================================================ */
+.page {
+  display: none; /* hide all pages by default */
+  min-height: 100vh; /* full screen height */
+  padding-top: 72px; /* space for the fixed nav */
+  position: relative; z-index: 2; /* keep above texture */
+}
+.page.active { display: block; } /* only show the active page */
+
+/* ============================================================
+   HOME — HERO
+   ============================================================ */
+.hero {
+  min-height: 65vh; /* tall hero section */
+  display: flex; flex-direction: column; /* center content vertically */
+  justify-content: center; align-items: center; /* center horizontally */
+  text-align: center; /* center the text */
+  padding: 60px 20px 40px; /* spacing */
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono'; font-size: 11px; /* small mono text */
+  letter-spacing: 6px; color: var(--primary); /* blue spaced out letters */
+  margin-bottom: 16px; opacity: 0.8; /* slightly transparent */
+}
+.hero h1 {
+  font-family: 'Bebas Neue'; /* big bold font */
+  font-size: clamp(72px, 12vw, 150px); /* responsive size: min, mid, max */
+  letter-spacing: 20px; /* very wide letters */
+  line-height: 1; /* tight line spacing */
+  margin-bottom: 16px; /* space below title */
+}
+.hero-sub {
+  font-family: 'JetBrains Mono'; font-size: 13px; /* subhead font */
+  letter-spacing: 10px; color: var(--text-muted); /* very spaced out muted text */
+}
+
+/* Divider line */
+.section-divider {
+  width: 60px; height: 2px; /* short thin line */
+  background: linear-gradient(90deg, var(--primary), var(--secondary)); /* blue-pink gradient */
+  margin: 0 auto 60px; /* center and push content down */
+}
+
+/* ── Cards Grid ── */
 .container {
-    padding: 25px;
-    max-width: 900px;
-    margin: auto;
+  padding: 0 24px 100px; /* side and bottom spacing */
+  max-width: 1400px; margin: auto; /* center container */
+  position: relative; z-index: 2; /* stay above texture */
 }
 
-
-.card {
-    background: white;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    text-align: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+.grid {
+  display: grid; /* use grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* responsive columns */
+  gap: 40px; /* space between cards */
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+.concept-card {
+  background: var(--bg-card); /* dark glass background */
+  border: 1px solid var(--border); /* subtle border */
+  border-radius: var(--radius-card); /* very round corners */
+  padding: 28px; /* inner spacing */
+  transition: var(--transition); /* smooth hover animation */
+  display: flex; flex-direction: column; /* stack content */
+  position: relative; overflow: hidden; /* clip the glow effect */
 }
 
-
-img.clickable-img {
-    width: 60%;
-    max-width: 280px;
-    display: block;
-    margin: 0 auto 15px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+.concept-card::before {
+  content: ''; /* empty for glow effect */
+  position: absolute; inset: 0; /* cover card */
+  border-radius: var(--radius-card); /* match corners */
+  background: radial-gradient(circle at 50% 0%, var(--card-color, var(--primary)), transparent 70%); /* top glow */
+  opacity: 0; /* hide by default */
+  transition: opacity 0.5s; /* fade in glow */
+  pointer-events: none; /* don't block clicks */
+}
+.concept-card:hover::before { opacity: 0.08; } /* show glow on hover */
+.concept-card:hover {
+  transform: translateY(-16px); /* lift up card */
+  border-color: var(--card-color, var(--primary)); /* color the border */
+  background: var(--bg-card-hover); /* brighten background */
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3); /* deep shadow */
 }
 
-img.clickable-img:hover {
-    transform: scale(1.05);
+.model-preview {
+  width: 100%; height: 300px; /* fixed image height */
+  background: #0f0f1a; /* dark fill for loading */
+  border-radius: 28px; /* rounded image corners */
+  margin-bottom: 22px; /* space below image */
+  overflow: hidden; /* hide zooming image */
+  border: 1px solid var(--border); /* thin border */
+  position: relative; /* for the badge position */
 }
 
-
-a {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 12px 22px;
-    background: linear-gradient(135deg, #007BFF, #0056b3);
-    color: white;
-    text-decoration: none;
-    border-radius: 25px;
-    font-size: 15px;
-    font-weight: bold;
-    transition: all 0.3s ease;
+.model-preview .badge {
+  position: absolute; top: 14px; right: 14px; /* top right corner */
+  background: var(--card-color, var(--primary)); /* themed color */
+  color: #000; font-family: 'JetBrains Mono'; font-size: 10px; /* small black text */
+  letter-spacing: 2px; padding: 4px 10px; border-radius: 50px; /* pill badge */
+  font-weight: 700; /* bold text */
 }
 
-a:hover {
-    background: linear-gradient(135deg, #0056b3, #003f88);
-    transform: scale(1.05);
+.model-preview img {
+  width: 100%; height: 100%; /* fill container */
+  object-fit: cover; /* don't stretch image */
+  transition: transform 0.8s ease, opacity 0.5s; /* smooth zoom */
+  opacity: 0.8; /* slightly dark by default */
+}
+.concept-card:hover .model-preview img {
+  transform: scale(1.08); /* slight zoom on hover */
+  opacity: 1; /* brighten image */
 }
 
-
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 999;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.9);
+.card-title {
+  font-family: 'Bebas Neue'; font-size: 40px; /* big bold title */
+  letter-spacing: 3px; margin-bottom: 8px; /* spacing */
+  color: var(--text); /* white text */
+}
+.card-desc {
+  font-size: 12px; color: var(--text-muted); /* small muted text */
+  font-family: 'JetBrains Mono'; line-height: 1.6; /* coder font style */
+  margin-bottom: auto; /* push button to bottom */
 }
 
-.modal img {
-    display: block;
-    margin: 50px auto;
-    max-width: 90%;
-    max-height: 80%;
-    border-radius: 10px;
+.view-btn {
+  margin-top: 22px; padding: 14px 20px; /* spacing */
+  border-radius: var(--radius-btn); /* pill shape */
+  border: 1px solid var(--card-color, var(--primary)); /* themed border */
+  background: transparent; /* empty background */
+  color: var(--text); /* white text */
+  font-family: 'Bebas Neue'; font-size: 16px; letter-spacing: 2px; /* bold text */
+  transition: 0.3s; cursor: pointer; width: 100%; /* full width button */
+}
+.concept-card:hover .view-btn {
+  background: var(--card-color, var(--primary)); /* fill button on hover */
+  color: #000; /* black text on hover */
+  box-shadow: 0 0 24px var(--card-color, var(--primary)); /* glow effect */
+}
+
+/* ============================================================
+   BLUEPRINT MODAL
+   ============================================================ */
+#guide-modal {
+  position: fixed; inset: 0; /* full screen cover */
+  background: rgba(10,10,20,0.96); /* very dark overlay */
+  z-index: 9999; /* stay on very top */
+  display: none; /* hidden by default */
+  flex-direction: column; /* stack content vertically */
+  justify-content: center; align-items: center; /* center everything */
+  backdrop-filter: blur(30px); /* extreme blur background */
+  padding: 40px 20px; /* side spacing */
+}
+.modal-header { text-align: center; margin-bottom: 20px; } /* center text */
+.modal-header h2 {
+  font-family: 'Bebas Neue'; font-size: clamp(40px, 6vw, 60px); /* big heading */
+}
+.modal-header p {
+  opacity: 0.4; letter-spacing: 5px; /* very faint subtext */
+  font-family: 'JetBrains Mono'; font-size: 10px;
+}
+
+.parts-gallery {
+  display: flex; gap: 24px; /* horizontal line of items */
+  width: 95%; overflow-x: auto; /* horizontal scroll */
+  padding: 30px 20px; /* spacing */
+  scroll-behavior: smooth; /* smooth scroll */
+  scrollbar-width: none; /* hide scrollbar firefox */
+}
+.parts-gallery::-webkit-scrollbar { display: none; } /* hide scrollbar chrome */
+
+.part-item {
+  flex: 0 0 260px; /* fixed width items */
+  background: rgba(255,255,255,0.05); /* faint background */
+  border: 1px solid rgba(255,255,255,0.12); /* subtle border */
+  border-radius: 28px; padding: 20px; /* rounded and padded */
+  text-align: center; /* center text */
+  transition: transform 0.3s; /* smooth move */
+}
+.part-item:hover { transform: translateY(-8px); } /* lift on hover */
+.part-img {
+  width: 100%; height: 180px; /* fixed size */
+  border-radius: 18px; background: #111; /* dark box for image */
+  margin-bottom: 14px; overflow: hidden; /* clip image corners */
+}
+.part-img img { width: 100%; height: 100%; object-fit: cover; } /* fill image */
+.part-name {
+  font-family: 'Bebas Neue'; font-size: 20px; /* bold name */
+  margin-bottom: 4px; /* spacing */
+}
+.part-desc {
+  font-size: 10px; opacity: 0.5; /* small faded description */
+  font-family: 'JetBrains Mono';
+}
+
+.close-modal {
+  margin-top: 28px; padding: 14px 50px; /* big button spacing */
+  border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); /* ghost button */
+  background: transparent; color: white; /* clear background */
+  font-family: 'Bebas Neue'; font-size: 16px; letter-spacing: 2px; /* bold font */
+  cursor: pointer; transition: 0.3s; /* smooth hover */
+}
+.close-modal:hover { background: white; color: black; } /* invert on hover */
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.about-content {
+  max-width: 1100px; margin: 0 auto; /* center block */
+  padding: 80px 24px 120px; /* vertical spacing */
+  text-align: center; /* center text */
+}
+.about-content h2 {
+  font-family: 'Bebas Neue'; font-size: clamp(56px, 8vw, 90px); /* massive heading */
+  letter-spacing: 14px; margin-bottom: 20px; /* wide letters */
+  background: linear-gradient(45deg, var(--primary), var(--secondary)); /* gradient text */
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; /* show gradient through text */
+  background-clip: text;
+}
+.about-intro {
+  font-size: 16px; color: var(--text-muted); /* medium muted text */
+  letter-spacing: 1px; line-height: 1.9; /* lots of line space */
+  max-width: 700px; margin: 0 auto 60px; /* center and limit width */
+  font-family: 'JetBrains Mono';
+}
+
+.about-grid {
+  display: grid; /* use grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* flexible columns */
+  gap: 32px; margin-bottom: 80px; /* spacing */
+}
+.about-feature {
+  padding: 36px 28px; /* inner spacing */
+  background: var(--bg-card); /* dark glass */
+  border: 1px solid var(--border); /* thin border */
+  border-radius: 30px; /* round corners */
+  transition: var(--transition); /* hover animation */
+  text-align: left; /* left align text inside */
+}
+.about-feature:hover {
+  transform: translateY(-10px); /* lift up */
+  border-color: var(--primary); /* blue border hover */
+  background: var(--bg-card-hover); /* brighten background */
+}
+.about-feature .feat-icon {
+  width: 52px; height: 52px; /* icon box size */
+  border-radius: 14px; /* rounded icon box */
+  background: rgba(0,212,255,0.12); /* light blue tint */
+  display: flex; align-items: center; justify-content: center; /* center icon */
+  font-size: 24px; color: var(--primary); /* blue icon color */
+  margin-bottom: 20px; /* space below icon */
+}
+.about-feature h3 {
+  font-family: 'Bebas Neue'; font-size: 26px; letter-spacing: 2px; /* bold title */
+  margin-bottom: 12px;
+}
+.about-feature p {
+  font-size: 13px; color: var(--text-muted); /* small feature text */
+  font-family: 'JetBrains Mono'; line-height: 1.7;
+}
+
+/* ── Timeline ── */
+.timeline-section { margin-top: 20px; } /* top spacing */
+.timeline-title {
+  font-family: 'Bebas Neue'; font-size: 42px; /* big timeline heading */
+  letter-spacing: 8px; margin-bottom: 48px; /* wide letters */
+  color: var(--text); /* white text */
+}
+.timeline {
+  position: relative; /* for absolute line position */
+  max-width: 700px; margin: 0 auto; /* center and limit width */
+  text-align: left; /* left align content */
+}
+.timeline::before {
+  content: ''; /* empty for the vertical line */
+  position: absolute; left: 20px; top: 0; bottom: 0; /* pin to left */
+  width: 2px; /* thin line */
+  background: linear-gradient(to bottom, var(--primary), var(--secondary)); /* gradient line */
+  border-radius: 2px; /* rounded ends */
+}
+.tl-item {
+  display: flex; gap: 28px; /* horizontal layout dot + text */
+  margin-bottom: 44px; /* space between events */
+  position: relative; /* for animation */
+  opacity: 0; transform: translateX(-20px); /* start invisible/offset */
+  transition: opacity 0.6s ease, transform 0.6s ease; /* fade in effect */
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); } /* show when scrolled to */
+
+.tl-dot {
+  width: 42px; height: 42px; flex-shrink: 0; /* fixed circle size */
+  border-radius: 50%; /* perfect circle */
+  border: 2px solid var(--primary); /* blue border */
+  background: var(--bg); /* match page background */
+  display: flex; align-items: center; justify-content: center; /* center content */
+  font-size: 16px; color: var(--primary); /* blue icon/text */
+  z-index: 1; /* stay above the line */
+}
+.tl-body { padding-top: 8px; } /* align text with dot */
+.tl-year {
+  font-family: 'JetBrains Mono'; font-size: 11px; /* small mono text */
+  color: var(--primary); letter-spacing: 3px; margin-bottom: 4px; /* blue year tag */
+}
+.tl-heading {
+  font-family: 'Bebas Neue'; font-size: 24px; /* bold event title */
+  letter-spacing: 2px; margin-bottom: 6px;
+}
+.tl-text {
+  font-size: 13px; color: var(--text-muted); /* small event description */
+  font-family: 'JetBrains Mono'; line-height: 1.7;
+}
+
+/* ── Animated Stats ── */
+.stats-row {
+  display: flex; flex-wrap: wrap; gap: 24px; /* flexbox for boxes */
+  justify-content: center; margin-top: 60px; /* center and space */
+}
+.stat-box {
+  background: var(--bg-card); /* dark glass */
+  border: 1px solid var(--border); /* thin border */
+  border-radius: 24px; /* round corners */
+  padding: 32px 40px; min-width: 160px; /* size and padding */
+  text-align: center; /* center text */
+  transition: border-color 0.3s; /* smooth border glow */
+}
+.stat-box:hover { border-color: var(--primary); } /* glow blue on hover */
+.stat-number {
+  font-family: 'Bebas Neue'; font-size: 52px; /* huge number */
+  background: linear-gradient(45deg, var(--primary), var(--secondary)); /* gradient number */
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; /* apply gradient to text */
+  background-clip: text;
+}
+.stat-label {
+  font-family: 'JetBrains Mono'; font-size: 10px; /* small mono label */
+  letter-spacing: 3px; color: var(--text-muted); /* spaced out muted text */
+  margin-top: 4px;
+}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-content {
+  max-width: 1100px; margin: 0 auto; /* center main container */
+  padding: 80px 24px 120px; /* top/bottom spacing */
+}
+.contact-header {
+  text-align: center; margin-bottom: 60px; /* center title */
+}
+.contact-header h1 {
+  font-family: 'Bebas Neue'; font-size: clamp(56px, 8vw, 90px); /* massive heading */
+  letter-spacing: 14px; margin-bottom: 12px;
+}
+.contact-header p {
+  color: var(--text-muted); font-family: 'JetBrains Mono'; /* subhead style */
+  font-size: 13px; letter-spacing: 3px;
+}
+
+.contact-grid {
+  display: grid; /* side by side layout */
+  grid-template-columns: 1fr 1.4fr; /* unequal column widths */
+  gap: 50px; /* large gap between columns */
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 18px; } /* stack info items */
+
+.contact-item {
+  display: flex; align-items: center; gap: 18px; /* horizontal align icon+text */
+  padding: 22px 24px; /* card padding */
+  background: var(--bg-card); /* dark glass */
+  border: 1px solid var(--border); /* thin border */
+  border-radius: 22px; /* rounded corners */
+  transition: var(--transition); /* smooth hover effect */
+}
+.contact-item:hover {
+  border-color: var(--primary); /* blue border on hover */
+  background: rgba(0,212,255,0.06); /* light blue tint */
+  transform: translateX(8px); /* nudge to the right */
+}
+.contact-item .ci-icon {
+  width: 46px; height: 46px; flex-shrink: 0; /* icon box size */
+  border-radius: 12px; /* rounded icon box */
+  background: rgba(0,212,255,0.1); /* light blue tint */
+  display: flex; align-items: center; justify-content: center; /* center icon */
+  font-size: 20px; color: var(--primary); /* blue icon */
+}
+.contact-item h4 {
+  font-family: 'Bebas Neue'; font-size: 18px; letter-spacing: 2px; /* bold item title */
+  margin-bottom: 2px;
+}
+.contact-item p {
+  font-size: 12px; color: var(--text-muted); /* small muted detail text */
+  font-family: 'JetBrains Mono';
+}
+
+.social-links {
+  display: flex; gap: 12px; margin-top: 8px; /* horizontal social buttons */
+}
+.social-btn {
+  width: 44px; height: 44px; border-radius: 12px; /* square-ish buttons */
+  background: var(--bg-card); border: 1px solid var(--border); /* dark ghost style */
+  display: flex; align-items: center; justify-content: center; /* center icon */
+  color: var(--text-muted); font-size: 18px; /* muted color */
+  text-decoration: none; /* remove link line */
+  transition: 0.3s; /* smooth hover */
+}
+.social-btn:hover {
+  border-color: var(--primary); color: var(--primary); /* blue on hover */
+  background: rgba(0,212,255,0.08); /* light blue tint */
+  transform: translateY(-3px); /* lift up slightly */
+}
+
+.contact-form {
+  background: var(--bg-card); /* dark glass background */
+  padding: 44px 40px; /* heavy padding */
+  border-radius: 32px; /* rounded corners */
+  border: 1px solid var(--border); /* thin border */
+}
+
+.form-group { margin-bottom: 24px; } /* space between input fields */
+.form-group label {
+  display: block; margin-bottom: 8px; /* stack label above input */
+  font-family: 'JetBrains Mono'; font-size: 11px; /* small mono label */
+  letter-spacing: 2px; color: var(--text-muted);
+}
+.form-group input,
+.form-group textarea {
+  width: 100%; padding: 16px 18px; /* full width and padding */
+  background: var(--input-bg); /* dark background for inputs */
+  border: 1px solid var(--input-border); /* subtle border */
+  border-radius: 14px; /* rounded corners */
+  color: var(--text); /* white text inside */
+  font-family: 'JetBrains Mono'; font-size: 14px; /* coder font style */
+  transition: border-color 0.3s, box-shadow 0.3s; /* smooth focus glow */
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none; /* remove default blue outline */
+  border-color: var(--primary); /* blue border focus */
+  box-shadow: 0 0 16px rgba(0,212,255,0.2); /* faint blue glow */
+}
+.form-group textarea { resize: vertical; min-height: 130px; } /* let user drag height */
+
+.submit-btn {
+  width: 100%; padding: 18px; /* full width big button */
+  background: transparent; /* empty background */
+  border: 2px solid var(--primary); /* thick blue border */
+  color: var(--primary); /* blue text */
+  font-family: 'Bebas Neue'; font-size: 18px; letter-spacing: 3px; /* bold text */
+  border-radius: 50px; cursor: pointer; /* pill shape */
+  transition: var(--transition); /* smooth hover effect */
+}
+.submit-btn:hover {
+  background: var(--primary); color: #000; /* fill blue on hover */
+  box-shadow: 0 0 32px rgba(0,212,255,0.4); /* bright blue glow */
+}
+
+.form-success {
+  display: none; text-align: center; padding: 30px; /* hidden success box */
+}
+.form-success i { font-size: 48px; color: var(--daily); margin-bottom: 16px; } /* big green icon */
+.form-success h3 { font-family: 'Bebas Neue'; font-size: 36px; margin-bottom: 8px; } /* success title */
+.form-success p { font-family: 'JetBrains Mono'; font-size: 13px; color: var(--text-muted); } /* success message */
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--footer-bg); /* faint background color */
+  border-top: 1px solid var(--border); /* line above footer */
+  padding: 60px 24px 40px; /* vertical and side spacing */
+  position: relative; z-index: 2; /* stay above texture */
+}
+
+.footer-inner {
+  max-width: 1400px; margin: auto; /* center content */
+  display: grid; /* grid layout */
+  grid-template-columns: 1.5fr 1fr 1fr; /* three column layout */
+  gap: 48px; /* space between columns */
+  padding-bottom: 48px; /* space before bottom line */
+  border-bottom: 1px solid var(--border); /* line above copyright */
+}
+
+.footer-brand .logo-group { margin-bottom: 16px; } /* space below logo */
+.footer-brand p {
+  font-family: 'JetBrains Mono'; font-size: 12px; /* small mono brand text */
+  color: var(--text-muted); line-height: 1.8; /* spacing between lines */
+  max-width: 280px; /* limit width of description */
+}
+.footer-social { display: flex; gap: 10px; margin-top: 20px; } /* social row */
+
+.footer-col h4 {
+  font-family: 'Bebas Neue'; font-size: 20px; letter-spacing: 3px; /* bold column title */
+  margin-bottom: 20px; color: var(--text); /* white text */
+}
+.footer-col ul { list-style: none; } /* remove list dots */
+.footer-col ul li { margin-bottom: 12px; } /* space between links */
+.footer-col ul li a {
+  font-family: 'JetBrains Mono'; font-size: 12px; /* link font style */
+  color: var(--text-muted); text-decoration: none; /* muted color */
+  transition: color 0.3s; /* smooth hover color */
+  display: flex; align-items: center; gap: 8px; /* align arrow/icon */
+}
+.footer-col ul li a:hover { color: var(--primary); } /* blue on hover */
+.footer-col ul li a i { font-size: 10px; } /* small arrow icons */
+
+.footer-bottom {
+  max-width: 1400px; margin: auto; /* center the bottom bar */
+  padding-top: 28px; /* space above copyright */
+  display: flex; justify-content: space-between; align-items: center; /* space between items */
+  flex-wrap: wrap; gap: 12px; /* stack items if too narrow */
+}
+.footer-bottom p {
+  font-family: 'JetBrains Mono'; font-size: 11px; /* tiny copyright text */
+  color: var(--text-muted); letter-spacing: 2px;
+}
+.footer-badge {
+  font-family: 'JetBrains Mono'; font-size: 10px; /* tiny badge text */
+  color: var(--primary); letter-spacing: 2px; /* blue badge */
+  display: flex; align-items: center; gap: 6px; /* align dot + text */
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; } /* stack contact columns */
+  .footer-inner { grid-template-columns: 1fr 1fr; } /* 2 columns in footer */
+  .footer-brand { grid-column: 1 / -1; } /* brand spans full width */
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+@media (max-width: 640px) {
+  .nav-links { display: none; } /* hide top links */
+  .hamburger { display: block; } /* show burger menu */
+  .hero h1 { letter-spacing: 10px; } /* squeeze tall letters */
+  .hero-sub { letter-spacing: 5px; font-size: 11px; } /* squeeze subtitle */
+  .grid { grid-template-columns: 1fr; gap: 28px; } /* one card per row */
+  .about-grid { grid-template-columns: 1fr; } /* one feature per row */
+  .stats-row { flex-direction: column; align-items: stretch; } /* stack stats */
+  .stat-box { min-width: unset; } /* let stats shrink */
+  .contact-grid { gap: 30px; } /* tighter contact space */
+  .contact-form { padding: 28px 20px; } /* smaller form padding */
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; } /* one footer column per row */
+  .footer-brand { grid-column: auto; } /* reset brand span */
+  .footer-bottom { flex-direction: column; text-align: center; } /* stack copyright */
+  .timeline::before { left: 18px; } /* move line for mobile */
+  .tl-dot { width: 36px; height: 36px; font-size: 14px; } /* smaller timeline dots */
 }
